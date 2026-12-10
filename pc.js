@@ -16,6 +16,20 @@
 var PC_FORM_DESTINO = 'pauloruizm14@gmail.com';
 var PC_TELEFONO     = '411 115 4776';
 var PC_TEL_LINK     = 'tel:+524111154776';
+var PC_META_PIXEL   = '1431921902069412';
+/* ─────────────────────────────────────────────────────────── */
+
+/* ── 0. PÍXEL DE META (Facebook / Instagram) ──
+   Registra las visitas (PageView) en todas las páginas que cargan pc.js.
+   La cotización enviada se registra como 'Lead' en el envío del formulario. */
+(function (f, b, e, v, n, t, s) {
+  if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+  if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+  t = b.createElement(e); t.async = !0; t.src = v;
+  s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+})(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', PC_META_PIXEL);
+fbq('track', 'PageView');
 /* ─────────────────────────────────────────────────────────── */
 
 (function () {
@@ -131,6 +145,7 @@ var PC_TEL_LINK     = 'tel:+524111154776';
         .then(function (res) {
           var exito = res.ok && (res.j.success === true || res.j.success === 'true');
           if (!exito) throw new Error(res.j.message || 'Respuesta no válida');
+          if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
           form.reset();
           estado(form, 'ok',
             '<strong>¡Listo, recibimos tu mensaje!</strong><br>' +
